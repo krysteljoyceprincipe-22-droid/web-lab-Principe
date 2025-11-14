@@ -1,0 +1,312 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: #000000;
+    color: #ffffff;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+header {
+    margin-bottom: 40px;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.input-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #333333;
+    animation: slideUp 0.6s ease-out 0.2s both;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#taskInput {
+    flex: 1;
+    padding: 12px 16px;
+    font-size: 15px;
+    border: 1px solid #333333;
+    background: #111111;
+    color: #ffffff;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#taskInput:focus {
+    border-color: #ffffff;
+    background: #1a1a1a;
+}
+
+#taskInput::placeholder {
+    color: #666666;
+}
+
+#addBtn {
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 500;
+    background: #ffffff;
+    color: #000000;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#addBtn:hover {
+    background: #e0e0e0;
+    transform: translateY(-2px);
+}
+
+#addBtn:active {
+    transform: translateY(0);
+}
+
+#taskList {
+    list-style: none;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid #1a1a1a;
+    animation: slideIn 0.4s ease-out;
+    transition: all 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.task-item:hover {
+    padding-left: 10px;
+    border-bottom-color: #333333;
+}
+
+.task-item:last-child {
+    border-bottom: none;
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: #555555;
+}
+
+.checkbox {
+    width: 20px;
+    height: 20px;
+    border: 1px solid #555555;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.checkbox:hover {
+    border-color: #ffffff;
+    transform: scale(1.1);
+}
+
+.checkbox.checked {
+    background: #ffffff;
+    border-color: #ffffff;
+    animation: checkPop 0.3s ease-out;
+}
+
+@keyframes checkPop {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.checkbox.checked::after {
+    content: '✓';
+    color: #000000;
+    font-size: 12px;
+}
+
+.task-text {
+    flex: 1;
+    font-size: 15px;
+    color: #ffffff;
+    word-break: break-word;
+    transition: color 0.3s ease;
+}
+
+.task-text.editing {
+    display: none;
+}
+
+.edit-input {
+    display: none;
+    flex: 1;
+    padding: 8px 12px;
+    font-size: 15px;
+    border: 1px solid #ffffff;
+    background: #111111;
+    color: #ffffff;
+    outline: none;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.edit-input.active {
+    display: block;
+}
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.edit-btn,
+.delete-btn,
+.save-btn,
+.cancel-btn {
+    padding: 6px 14px;
+    font-size: 13px;
+    border: 1px solid #444444;
+    background: #111111;
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.edit-btn:hover,
+.cancel-btn:hover {
+    border-color: #ffffff;
+    background: #1a1a1a;
+    transform: translateY(-2px);
+}
+
+.delete-btn {
+    border-color: #ffffff;
+    background: #ffffff;
+    color: #000000;
+}
+
+.delete-btn:hover {
+    background: #e0e0e0;
+    transform: translateY(-2px);
+}
+
+.save-btn {
+    display: none;
+    border-color: #ffffff;
+    background: #ffffff;
+    color: #000000;
+}
+
+.save-btn.active {
+    display: block;
+}
+
+.save-btn:hover {
+    background: #e0e0e0;
+    transform: translateY(-2px);
+}
+
+.cancel-btn {
+    display: none;
+}
+
+.cancel-btn.active {
+    display: block;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #555555;
+    font-size: 15px;
+    animation: fadeIn 0.6s ease-out;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 40px 20px;
+    }
+
+    h1 {
+        font-size: 1.75rem;
+    }
+
+    .input-section {
+        flex-direction: column;
+    }
+
+    #addBtn {
+        width: 100%;
+    }
+
+    .task-actions {
+        flex-wrap: wrap;
+    }
+}
